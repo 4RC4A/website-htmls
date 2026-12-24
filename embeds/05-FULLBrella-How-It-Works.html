@@ -169,6 +169,7 @@ h3,p{margin:0}h3{font-size:clamp(15px,4.6vw,22px);line-height:1.3;font-weight:50
 <use href="#pin" x="78" y="36"/>
 <path id="wire" fill="none" stroke="#302d2a" stroke-width="1.35"/>
 <use href="#rnr" id="r1"/><use href="#rnr" id="r2"/>
+<g id="capClip" stroke="#223142" stroke-width=".75"><rect id="capPost" x="-1.7" width="3.4" fill="url(#shaft)" rx=".55"/><rect id="capShoe" x="-3" width="6" height="2.2" rx=".5" fill="#3e516c"/><rect x="-2.8" y="-3.1" width="5.6" height="5.6" rx="1.1" fill="url(#shaft)"/><circle cy="-.3" r="1.2" fill="#c0c7ce" stroke-width="1"/></g>
 <path id="rainCap" fill="#35568b" stroke="#1e3357" stroke-width=".8"/><path id="capHem" fill="none" stroke="#1e3357" stroke-width=".9"/>
 </g>
 <g fill="none" stroke="#495569" stroke-width="1">
@@ -198,9 +199,11 @@ function draw(t){
  const first=Math.min(1,t/100),open=Math.max(0,(t-100)/100),a=84-65*first,b=a+180-164*open
  const O=[78,36],A=vec(O,46,4.7,a),H=vec(O,197,8,a),W=vec(H,67,4.4,b),R=[67,A[1]+Math.sqrt(62*62-(A[0]-67)**2)]
  const S=[67,254-(dist([69,43],W)-dist([69,43],vec(H,67,4.4,a+180)))]
- const capAt=(u,h)=>vec(O,u,-h,a),lip=9+8*first,edge=capAt(73,lip),top=[86+4*first,37-7*first]
- d('rainCap','M62 29.5C73 28.5 82 '+(28+first*2)+' '+top+'Q'+capAt(38,lip+2)+' '+edge+'L'+capAt(73,lip-3.8)+'Q'+capAt(38,lip-2)+' '+[top[0]-3,top[1]+3]+'Q77 31 62 32Z')
- d('capHem','M'+edge+'L'+capAt(73,lip-3.8))
+ const capAt=(u,h)=>vec(O,u,-h,a),lip=10+2.9*first,edge=capAt(66,lip),top=[86+4*first,37-7*first],ctrl=capAt(35,lip+1)
+ const v=.835,k=1-v,base=capAt(0,0),join=top.map((x,i)=>k*k*x+2*v*k*ctrl[i]+v*v*edge[i]-base[i]),clipHeight=join[0]*Math.sin(a*rad)-join[1]*Math.cos(a*rad)
+ tr('capClip',pose(capAt(join[0]*Math.cos(a*rad)+join[1]*Math.sin(a*rad),0),a));attr('capPost','y',1.5-clipHeight);attr('capPost','height',clipHeight-1);attr('capShoe','y',2-clipHeight)
+ d('rainCap','M62 29.5C73 28.5 82 '+(28+first*2)+' '+top+'Q'+ctrl+' '+edge+'L'+capAt(66,lip-3.8)+'Q'+capAt(35,lip-2.8)+' '+[top[0]-3,top[1]+3]+'Q77 31 62 32Z')
+ d('capHem','M'+edge+'L'+capAt(66,lip-3.8))
  tr('r1',pose([60,R[1]]));tr('r2',pose([60,S[1]]))
  tr('mainRib',pose(O,a));tr('tip',pose(H,b));tr('hinge',pose(H))
  tr('brace',pose(R,Math.atan2(A[1]-R[1],A[0]-R[0])/rad));attr('link','width',62);d('rod','M0 -1H62');tr('bracePin',pose(A))

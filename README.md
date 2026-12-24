@@ -4,7 +4,7 @@ Interactive engineering diagrams for Google Sites. The piano panels connect carr
 
 ## Run the latest version
 
-Download the project, extract it and open [Portfolio-Embeds-V18.html](Portfolio-Embeds-V18.html) in a browser. Select a panel and choose **Desktop** or **Phone**. The five current panels also run independently from the [embeds folder](embeds).
+Download the project, extract it and open [Portfolio-Embeds-V19.html](Portfolio-Embeds-V19.html) in a browser. Select a panel and choose **Desktop** or **Phone**. The five current panels also run independently from the [embeds folder](embeds).
 
 | Panel | What to try |
 | --- | --- |
@@ -18,9 +18,9 @@ To use one panel in Google Sites, choose **Copy HTML** in the picker, then **Ins
 
 ## FULLBrella animations
 
-The small upper canopy folds with the original CAD mechanism. Each GIF loops in 11 seconds.
+A short clip connects the upper canopy to each rib. The cap sits closer to the main canopy and folds with the frame. Each GIF loops in 11 seconds.
 
-[Combined header](headers/FULLBrella-combined-web-V18.gif) · [3D view](headers/FULLBrella-3d-web-V18.gif) · [Single spoke](headers/FULLBrella-side-web-V18.gif) · [Stacked cover](headers/FULLBrella-shared-cover-V18.gif)
+[Combined header](headers/FULLBrella-combined-web-V19.gif) · [3D view](headers/FULLBrella-3d-web-V19.gif) · [Single spoke](headers/FULLBrella-side-web-V19.gif) · [Stacked cover](headers/FULLBrella-shared-cover-V19.gif)
 
 ## Engineering scope
 
@@ -32,7 +32,7 @@ The electrical diagrams illustrate the first carriage. The sensor rows show conn
 
 - [Layouts](archive/layouts) contains early page studies and the star export utility.
 - [Early embeds](archive/early), [piano studies](archive/piano) and [motion revisions](archive/motion) show how the site developed through V10.
-- [Combined releases](archive/releases) contains V11 through V15. V14.1 simplifies FULLBrella, V14.2 updates key travel, V14.3 adds the optical inputs and V14.4 explains the torque calculation. V15 updates the servo housings and attachment blocks.
+- [Combined releases](archive/releases) contains V11 through V15 and V18. V14.1 simplifies FULLBrella, V14.2 updates key travel, V14.3 adds the optical inputs and V14.4 explains the torque calculation. V15 updates the servo housings and attachment blocks.
 - [Individual components](archive/components) contains historical embed code exported as HTML. Some components appear in multiple versions.
 
 These commits group existing revisions by design change. Older examples may use superseded assumptions. The public archive uses placeholders for portfolio media and drawing URLs. The [Lexend font license](fonts/Lexend-OFL.txt) accompanies the embedded typeface.
