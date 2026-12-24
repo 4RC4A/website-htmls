@@ -1,0 +1,112 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{background:#1d1d1d;color:#f6f5fa;margin:0;font:16px/1.45 "Century Gothic","Segoe UI",Arial,sans-serif}button{cursor:pointer;color:inherit;font:inherit;touch-action:manipulation}button:focus-visible{outline:2px solid #85e2d3;outline-offset:-3px}svg{display:block;width:100%;min-width:0}section{margin:auto}#motion,#finger{background:linear-gradient(125deg,#282737,#22212b);border:1px solid #514c66;padding:10px;max-width:1130px}#finger{max-width:560px}
+.pair,.views{display:grid;align-items:center;grid-template-columns:378fr 174fr}.pair svg+svg,.views svg+svg{border-left:1px solid #514c66}.pair svg{height:min(42vw,233px)}.controls{display:flex;gap:5px}.controls button{flex:1;min-height:43px;padding:6px 0;color:#e1dded;background:#32303e;border:1px solid #524e61;border-radius:4px;font-size:clamp(12px,3.1vw,16px);font-weight:600}.controls button:hover{background:#433e53}.controls button[aria-pressed=true]{color:#201c2a;background:#cebeff;border-color:#cebeff}#finger .controls{margin-top:8px}#finger button{letter-spacing:1px}
+.views{grid-template-columns:608fr 378fr;gap:12px;margin-block:8px}.views svg{height:min(24vw,272px)}.views svg+svg{padding-left:12px}
+#info{display:flex;align-items:center;gap:16px;padding:7px 10px 0;border-top:1px solid #514c66;min-height:45px;font-size:clamp(14px,1.6vw,17px)}strong{color:#90e2d0;letter-spacing:1.2px;font-size:14px;min-width:62px}
+@media(max-width:680px){#motion,#finger{padding:6px}.views{grid-template-columns:1fr;gap:3px;margin-block:3px}.views svg{height:min(40vw,130px)}.views svg+svg{padding:0;height:min(48vw,153px);border-left:0;border-top:1px solid #514c66}#info{gap:6px;font-size:13px;padding:4px;min-height:51px;line-height:1.25}strong{font-size:12px;min-width:52px}.controls{gap:3px}.controls button{font-size:clamp(11px,3.3vw,15px)}}
+@media(max-width:450px){svg text{font-size:17px}#motion .views svg+svg{padding:0}#finger .pair svg{height:min(42vw,calc(100vh - 68px))}}@media(min-width:451px){#finger .pair svg{height:min(42vw,233px,calc(100vh - 70px))}}</style></head><body><section id="motion" aria-label="Motion control">
+<div class="controls"><button>1. Lift</button><button>2. Travel</button><button>3. Prepare</button><button>4. Play</button></div>
+<div class="views">
+<svg id="plan" viewBox="0 0 608 246" role="img" aria-label="Plan view of staggered rows of five and four servos. Their arms reach along the sides to place nine offset pads on consecutive white keys.">
+<rect x="3" y="22" width="602" height="23" rx="3" fill="#504b62"/>
+<path d="M3 26H605M3 41H605" stroke="#978fae" stroke-width="2"/>
+<g id="keys"></g>
+<g id="truck"><rect x="-27" y="8" width="400" height="50" rx="4" fill="#645a80" stroke="#c5b4ff" stroke-width="1.5"/>
+<path d="M-20 14H361" stroke="#9588b3" stroke-width="2"/>
+<g id="hands"></g></g>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 378 236" role="img" aria-label="Side view. A printed truss arm rotates about a shaft on the side of the servo. A bolted bracket carries the orange contact pad.">
+<defs>
+<linearGradient id="case" x2="0" y2="1"><stop stop-color="#686179"/><stop offset="1" stop-color="#3a364e"/></linearGradient>
+<linearGradient id="web" x2=".1" y2="1"><stop stop-color="#494359"/><stop offset="1" stop-color="#252331"/></linearGradient>
+<linearGradient id="rub"><stop stop-color="#ff754b"/><stop offset=".45" stop-color="#ff9871"/><stop offset="1" stop-color="#ec5435"/></linearGradient>
+<g id="bolt"><circle r="6.5" fill="#1a1923" stroke="#918da4"/><circle r="4" fill="#bcbaca"/><path d="M-2 0L-1 -1.8H1L2 0L1 1.8H-1Z" fill="#3a364a"/></g>
+</defs>
+<g id="key"><path fill="#a8a6bc" d="M167 191H359V221H333V213H167Z"/><path fill="#ecebf1" d="M167 191H359V197H167Z"/><path stroke="#d4cce8" d="M334 203V220"/></g>
+<g stroke-linejoin="round">
+<path d="M0 113Q18 113 32 127M0 119Q18 119 32 132M0 125Q18 125 32 137" fill="none" stroke="#9085a2" stroke-width="3"/>
+<path fill="#9593aa" d="M15 104H153V113H15Z M15 157H153V166H15Z"/>
+<rect x="26" y="92" width="122" height="83" rx="6" fill="url(#case)" stroke="#afabc1" stroke-width="1.7"/>
+<path stroke="#aba6c7" d="M40 93V174M90 93V174M26 103H89M26 162H89" fill="none"/>
+<path stroke="#888197" d="M50 113H78M50 120H78M50 127H78M50 134H78M50 141H78M50 148H78"/>
+<circle cx="119" cy="129" r="29" fill="#18191f" stroke="#948ba7"/>
+<g id="lever">
+<path fill="url(#web)" fill-rule="evenodd" stroke="#c5b4ff" stroke-width="2" d="M99 114Q102 108 116 103L225 63Q232 60 242 62L270 68Q278 70 284 77L316 124Q323 137 311 143L294 146L259 95L243 91L139 153Q121 163 104 151Q88 138 99 114Z M142 106L188 89L194 106L151 130Z M200 85L234 73L253 77L206 101Z M273 87L299 119L291 121L268 91Z M115 111L128 109L130 115L118 116Z M108 140L115 144L111 147Z"/>
+<circle cx="119" cy="129" r="13" fill="#5e537c" stroke="#c5b4ff" stroke-width="2"/>
+<use href="#bolt" x="119" y="129"/>
+<path d="M307 113L327 139V158H294V147H310V142L290 119Z" fill="#e9e7f4" stroke="#aaa4bf" stroke-width="1.2"/>
+<path d="M286 116L300 105L318 129Q319 136 312 139L303 141Z" fill="#363042" stroke="#b9afdb" stroke-width="1.5"/>
+<use href="#bolt" x="296" y="117"/><use href="#bolt" x="307" y="132"/>
+<path fill="url(#rub)" d="M304 150Q311 146 318 150V153H304Z M290 158Q289 156 294 156H328Q333 156 332 161Q332 166 328 166H319C317 174 322 178 333 186Q337 191 331 191H291Q285 191 289 186Q306 174 303 166H294Q289 166 290 158Z"/>
+<path d="M298 166H324M289 188H333" stroke="#ed603c" stroke-width="2"/>
+</g></g>
+<g fill="none" stroke="#a49ebd" stroke-width="1.35"><path d="M47 89V60H19M119 144V202H82"/><path id="padline" d="M309 104L337 45H354"/></g>
+<g font-size="15" fill="#e3e0ed"><text x="18" y="52">Servo</text><text x="18" y="208">Pivot</text><text x="354" y="34" text-anchor="end">Tip bracket</text></g>
+</svg>
+</div>
+<div id="info" role="status"><strong></strong><span></span></div></section>
+<script>
+const q=s=>document.querySelector(s),buttons=[...document.querySelectorAll('button')],reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
+const select=i=>buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
+function bind(fn){buttons.forEach((b,i)=>{b.onclick=()=>fn(i);b.onkeydown=e=>{let j=({ArrowRight:(i+1)%buttons.length,ArrowLeft:(i+buttons.length-1)%buttons.length,Home:0,End:buttons.length-1})[e.key];if(j!=null){e.preventDefault();buttons[j].focus();fn(j)}}})}
+let angle=-3.5
+function draw(a){
+ angle=a
+ let t=a*Math.PI/180,c=Math.cos(t),s=Math.sin(t),x=119+192*c-62*s,y=129+192*s+62*c
+ q('#lever').setAttribute('transform','rotate('+a+' 119 129)')
+ q('#padline').setAttribute('d','M354 45H343L'+(119+205*c-16*s)+' '+(129+205*s+16*c))
+ let dep=Math.max(0,y-191)
+ q('#key').setAttribute('transform','rotate('+(Math.atan2(dep,x-65)*180/Math.PI)+' 65 191)')
+ if(q('#truck'))contact(dep>0?3:0)
+ if(q('#reach')){q('#reach').setAttribute('transform','translate(0 '+((x-192-119)*.6)+')');q('#topkey').setAttribute('fill',dep?'#94e0ce':'#efedf5')}
+}
+function tween(a,b,ms,n,f){
+ return new Promise(resolve=>{
+ const start=performance.now()
+ function frame(time){
+ if(n!==seq)return resolve(false)
+ const r=reduce||a===b?1:Math.max(0,Math.min(1,(time-start)/ms))
+ f(a+(b-a)*r*r*(3-2*r))
+ if(r<1)requestAnimationFrame(frame);else resolve(true)
+ }frame(start)
+ })
+}
+function animateArm(to,ms,n){return tween(angle,to,ms,n,draw)}
+let seq=0,pos=0
+let whites='',blacks='',body='',arms=''
+for(let k=0;k<14;k++){
+ whites+='<rect x="'+(4+k*43)+'" y="128" width="41" height="113" rx="3" fill="#eeedf5" id="k'+k+'"/>'
+ if([0,1,3,4,5].includes(k%7))blacks+='<rect x="'+(36+k*43)+'" y="128" width="20" height="56" rx="2" fill="#22202b"/>'
+}
+q('#keys').innerHTML=whites+blacks
+for(let i=0;i<9;i++){
+ let x=i*43,v=i%2?25:75,d=i%2?195:214
+ body+='<g transform="translate('+(x-18)+' '+v+')"><rect width="31" height="42" rx="4" fill="url(#case)" stroke="#ccc2ec" stroke-width="1.6"/><path d="M1 8H30M1 34H30M8 0V42" stroke="#aaa3c3"/><path d="M31 24H39" stroke="#dccfff" stroke-width="9"/></g>'
+ arms+='<g transform="translate('+x+' 0)"><circle id="c'+i+'" cy="'+d+'" r="10" fill="#ff8759" stroke="#ae452a" stroke-width="1.4"/><path d="M1 '+d+'h18v-10" fill="none" stroke="#565064" stroke-width="9"/><path d="M1 '+d+'h18v-10" fill="none" stroke="#e6e2ef" stroke-width="6"/><rect x="15.5" y="'+(v+17)+'" width="7" height="'+(d-v-17)+'" rx="3" fill="#413a54" stroke="#bda8ed" stroke-width="1.6"/><circle cx="19" cy="'+(v+24)+'" r="2.4" fill="#ddd9ef"/></g>'
+}
+q('#hands').innerHTML=body+arms
+function move(p){pos=p;q('#truck').setAttribute('transform','translate('+(110.5+p*43)+' 0)')}
+function state(k){
+ q('#info strong').textContent=['IDLE','IDLE','READY','PRESS'][k]
+ q('#info span').textContent=['All nine pads lift clear of the keys.','The carriage shifts one white key with every finger raised.','The carriage stops. All nine pads hover just above the keys.','The middle finger presses. The other eight stay in READY.'][k]
+}
+function contact(k){
+ q('#k7').setAttribute('fill',k===3?'#83dfcc':'#eeedf5')
+ q('#c4').setAttribute('stroke-width',k===3?4:1.4)
+ q('#c4').setAttribute('stroke',k===3?'#197265':'#ae452a')
+}
+async function show(i){
+ let n=++seq;select(i)
+ if(angle>0&&i!==3){state(2);if(!await animateArm(-3.5,180,n))return}
+ let target=i===0?0:1
+ if(i<2||target!==pos){
+ state(0);if(!await animateArm(-10,225,n))return
+ if(target!==pos){state(1);if(!await tween(pos,target,470,n,move))return}
+ }
+ if(i>1&&angle<0){state(2);if(!await animateArm(-3.5,210,n))return}
+ if(i===3){state(3);if(!await animateArm(4,230,n))return}
+ state(i)
+}
+move(0);draw(-10);bind(show);show(0)
+</script></body></html>

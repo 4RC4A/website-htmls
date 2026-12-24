@@ -1,0 +1,164 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#1d1d1d;color:#f6f4fc;font:15px/1.48 "Century Gothic","Segoe UI",Arial,sans-serif}
+main{max-width:460px;margin:auto}
+figure{position:relative;margin:0;background-color:#24232f;background-image:linear-gradient(128deg,#41355f42,#17161e6b),linear-gradient(90deg,#aaa3fa0b 1px,transparent 1px),linear-gradient(#aaa3fa0b 1px,transparent 1px);background-size:100% 100%,25px 25px,25px 25px;border:1px solid #514c66;border-radius:3px}
+svg{display:block;width:100%;max-height:365px;margin:auto;overflow:visible}
+header{position:absolute;left:5%;right:4%;top:3%;display:flex;align-items:center;justify-content:space-between;z-index:1}
+header span{font-size:11px;letter-spacing:.14em;color:#c6c1d6;font-weight:600;text-transform:uppercase}
+button{cursor:pointer;color:inherit;font:inherit;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#run{border:1px solid #81749c;background:#302b42;border-radius:20px;padding:7px 13px;font-size:13px;font-weight:600;display:flex;gap:8px;align-items:center;min-height:35px}
+#run:before{content:"";width:0;height:0;border:6px solid transparent;border-left:9px solid #cfbcff;border-right:0}
+#run[aria-pressed=true]:before{width:4px;height:11px;border:0;border-inline:3px solid #cfbcff}
+#run:hover{background:#443d57}
+figcaption{display:flex;justify-content:center;align-items:center;gap:5%;color:#e7e4f0;font-size:13px;padding:0 0 15px}
+figcaption span{display:flex;align-items:center;gap:6px}
+figcaption i{width:16px;height:4px;border-radius:2px;background:#c5afff}
+figcaption span:nth-child(2) i{background:#83dfcc}
+figcaption span:last-child i{height:2px;background:#ffd382}
+section{padding-top:11px}
+nav{display:grid;grid-template-columns:repeat(3,1fr)}
+nav button{padding:9px 0;border-top:2px solid #514e5b;color:#c0bdca;min-height:44px;font-weight:600;font-size:15px;transition:background .2s}
+nav button:hover{background:#302d38}
+nav button[aria-pressed=true]{color:#cfbcff;border-color:#c3a9ff;background:linear-gradient(#cfbcff18,transparent)}
+.track{margin:auto;width:calc(66.6667% + 20px);height:38px;display:flex;align-items:center;position:relative}
+.track:before{content:"";position:absolute;inset:17px 10px;background:linear-gradient(to right,#c7b2ff var(--fill,50%),#595663 var(--fill,50%));border-radius:3px}
+input{position:relative;margin:0;width:100%;height:36px;background:none;appearance:none;cursor:ew-resize;touch-action:pan-y}
+input::-webkit-slider-thumb{appearance:none;width:20px;height:20px;border-radius:50%;background:#cfbcff;box-shadow:0 0 0 4px #bfabff1f;border:3px solid #332d44}
+input::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#cfbcff;border:3px solid #332d44}
+input::-moz-range-track{background:transparent}
+h3{font-size:18px;line-height:1.35;margin:11px 0 6px;font-weight:600}
+p{margin:0;color:#dcd9e3;text-wrap:pretty}
+article{padding:0 6px 9px}
+@media(max-width:345px){nav button{font-size:13px}figcaption{font-size:11px;gap:4%}figcaption i{width:11px}body{font-size:14px}h3{font-size:16px}#run{font-size:12px;padding:6px 10px}}
+@media(min-width:680px){main{max-width:980px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4%}section{padding:0}h3{font-size:21px;margin-top:20px}p{font-size:16px}article{min-height:160px}}
+</style>
+<main>
+<figure>
+<header><span>Side view</span><button id="run" aria-pressed="false" type="button">Play cycle</button></header>
+<svg viewBox="0 0 360 328" role="img" aria-label="One rib of the umbrella, with two sliding runners, a spring, a folding tip and a return wire.">
+<defs>
+<linearGradient id="steel"><stop stop-color="#727088"/><stop offset=".36" stop-color="#dad7ea"/><stop offset=".78" stop-color="#9e99b2"/><stop offset="1" stop-color="#736e88"/></linearGradient>
+<g id="joint"><circle r="5.1" fill="#252334" stroke="#e3def6" stroke-width="1.6"/><circle r="1.85" fill="#bdb5d9"/></g>
+<g id="sleeve"><rect x="-9" y="-9" width="18" height="20" rx="3" fill="currentColor" stroke="#211e2c" stroke-width="1.6"/><rect x="-13" y="-5" width="26" height="9" rx="2" fill="currentColor" stroke="#211e2c" stroke-width="1.5"/><path d="M-5 -3h8" stroke="#fff" opacity=".65"/><path d="M-14 0H-25" stroke="currentColor"/><circle cx="-35" r="10" fill="#262337" stroke="currentColor" stroke-width="1.4"/></g>
+</defs>
+<g stroke-linecap="round" stroke-linejoin="round">
+<rect x="56" y="54" width="9" height="247" rx="3" fill="url(#steel)"/>
+<rect x="52" y="275" width="17" height="39" rx="6" fill="#967252" stroke="#ceaa7d"/><path d="M57 282v24" stroke="#e6bf95" opacity=".72"/>
+<rect x="51" y="272" width="19" height="6" rx="2" fill="#cfac7c"/>
+<path id="spring" fill="none" stroke="#d5cef4" stroke-width="1.55"/>
+<rect x="55" y="207" width="11" height="4" rx="1" fill="#918ba7"/>
+<path id="wire" fill="none" stroke="#ffd382" stroke-width="1.5"/>
+<path id="brace" stroke="#9983d9" stroke-width="5"/>
+<path id="braceTop" stroke="#decffe" stroke-width="1.1"/>
+<path d="M49 56h30v8H49z" fill="#9f9ab2" stroke="#ddd8ed"/><path d="M56 55l4-8 5 8" fill="#c7c3db"/>
+<g id="arm">
+<rect x="0" y="-4.4" width="168" height="8.8" rx="3" fill="#b7a1f1" stroke="#ded3ff"/>
+<path d="M6 -1.8H162" stroke="#f3edff" opacity=".6"/>
+<path d="M63 4v9h10v-4" fill="none" stroke-width="3" stroke="#a49eb6"/>
+<path d="M154 0l14 5" stroke="#b5a1ed" stroke-width="8"/>
+<use href="#joint" x="51"/>
+</g>
+<g id="tip">
+<path d="M0 0l11 -4H106" stroke="#83dfcc" stroke-width="6.5" fill="none"/>
+<path d="M12 -5.5h91" stroke="#dbfff6"/>
+<circle cx="106" cy="-4" r="4" fill="#a0efdb"/>
+<circle cx="50" cy="-4" r="2.7" fill="#302637" stroke="#ffdc99" stroke-width="1.4"/>
+</g>
+<path id="elastic" fill="none" stroke="#83dfcc" stroke-width="2.6"/>
+<use id="hinge" href="#joint"/>
+<use href="#joint" x="78" y="60"/>
+<g id="first" color="#c5afff"><use href="#sleeve"/><text x="-35" y="4.3" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">1</text><circle cx="10" r="3.3" fill="#343047" stroke="#ece6ff"/></g>
+<g id="second" color="#83dfcc"><use href="#sleeve"/><text x="-35" y="4.3" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">2</text></g>
+<g id="marks" fill="#e4ddf4" font-size="14" font-weight="500">
+<path id="lead1" stroke="#aba4bf" stroke-width="1.1" fill="none"/>
+<path id="lead2" stroke="#aba4bf" stroke-width="1.1" fill="none"/>
+<text id="note1"></text><text id="note2"></text>
+</g>
+</g></svg>
+<figcaption><span><i></i>Main rib</span><span><i></i>Hinged tip</span><span><i></i>Wire</span></figcaption>
+</figure>
+<section>
+<div class="track"><input type="range" aria-label="Umbrella opening sequence" min="0" max="200" value="100" step="1"></div>
+<nav aria-label="Choose canopy position"><button type="button">Closed</button><button type="button" aria-pressed="true">Compact</button><button type="button">Extended</button></nav>
+<article aria-live="polite" aria-atomic="true"><h3>Open the main rib</h3><p>Release runner 1. The spring pushes it up the shaft, opening the main rib while the tip stays clipped underneath.</p></article>
+</section></main>
+<script>
+(()=>{
+const Q=s=>document.querySelector(s),by=id=>document.getElementById(id),buttons=[...document.querySelectorAll('nav button')],slider=Q('input'),run=by('run'),reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const titles=['Fold the frame','Open the main rib','Extend the canopy','Retract the tip']
+const captions=['With the tip clipped in place, pull runner 1 down and lock it. The main rib folds against the shaft.','Release runner 1. The spring pushes it up the shaft, opening the main rib while the tip stays clipped underneath.','Release runner 2. The rubber tensioner at the hinge unfolds the tip, widening the canopy without moving the main rib.','Pull runner 2 down. The wire draws the tip back under the main rib until it snaps into the clip.']
+let pos=100,frame=0,mode=-1,playing=false,dir=1,resume=null
+const rad=Math.PI/180,pt=(a,r,d=0)=>[r*Math.cos(a)-d*Math.sin(a),r*Math.sin(a)+d*Math.cos(a)],add=(a,b)=>[a[0]+b[0],a[1]+b[1]],move=(id,p,a=0)=>by(id).setAttribute('transform','translate('+p+') rotate('+a/rad+')'),line=(id,d)=>by(id).setAttribute('d',d)
+function draw(x){
+ if(x!==pos)dir=Math.sign(x-pos)
+ pos=x
+ const first=Math.min(x/100,1),extension=Math.max(0,x/100-1),a=(80-58*first)*rad,b=a+(180-164*extension)*rad,o=[78,60]
+ const rib=add(o,pt(a,51)),hinge=add(o,pt(a,168,5)),pin=add(hinge,pt(b,50,-4))
+ const y1=rib[1]+Math.sqrt(66*66-(rib[0]-70.5)**2)
+ const y2=263-(Math.hypot(pin[0]-rib[0],pin[1]-rib[1])-67.6)
+ move('arm',o,a);move('tip',hinge,b);move('hinge',hinge);move('first',[60.5,y1]);move('second',[60.5,y2])
+ const brace='M70.5 '+y1+'L'+rib
+ line('brace',brace);line('braceTop',brace)
+ line('wire','M50 '+y2+'V70Q50 60 60 60L'+o+'L'+rib+'L'+pin)
+ const start=add(hinge,pt(a,-29,-10)),end=add(hinge,pt(b,24,-9)),q=add(hinge,pt(a,14,-10)),r=add(hinge,pt(b,-14,-9))
+ line('elastic','M'+start+'C'+q+' '+r+' '+end)
+ let path='M60.5 '+(y1+10)
+ for(let j=1;j<=18;j++)path+='L'+(j%2?54:67)+' '+(y1+10+(206-y1-10)*j/18)
+ line('spring',path)
+ slider.value=Math.round(x);Q('.track').style.setProperty('--fill',x/2+'%')
+ const state=x===0?0:x===100?1:x===200?2:-1
+ function label(n,title,p,u,v){
+ const text=by('note'+n)
+ text.setAttribute('x',u);text.setAttribute('y',v);text.textContent=title
+ line('lead'+n,'M'+p+'L'+(u-20)+' '+(v-5)+'h14')
+ }
+ by('marks').style.opacity=state<0?0:1
+ if(state===0||state===1){
+ label(1,'Spring',[67,(y1+216)/2],132,state?217:252)
+ label(2,'Tip clip',add(o,pt(a,69,13)),state?206:167,state?175:111)
+ }else if(state===2){
+ label(1,'Tensioner',add(hinge,[2,-9]),258,81)
+ label(2,'Return wire',add(rib,[(pin[0]-rib[0])*.55,(pin[1]-rib[1])*.55]),159,240)
+ }
+ buttons.forEach((el,i)=>el.setAttribute('aria-pressed',i===state))
+ const m=(x<100||x===100&&dir>0)?(dir>0?1:0):(dir>0?2:3)
+ const k=x===0?0:x===200?2:m
+ if(k!==mode){mode=k;Q('h3').textContent=titles[k];Q('p').textContent=captions[k]}
+ slider.setAttribute('aria-valuetext',state>=0?buttons[state].textContent:(x<100?'Main rib ':'Hinged tip ')+Math.round(x%100)+' percent open')
+}
+function stop(){cancelAnimationFrame(frame);playing=false;resume=null;run.textContent='Play cycle';run.setAttribute('aria-pressed','false')}
+function go(stages,cycle){
+ stop()
+ if(cycle){playing=true;run.textContent='Pause';run.setAttribute('aria-pressed','true')}
+ function step(){
+ if(!stages.length){stop();return}
+ const target=stages.shift(),from=pos,duration=reduced.matches?0:(cycle?1450:850)*Math.abs(target-from)/100
+ const pause=cycle?(reduced.matches?2000:1200):140
+ let t0,elapsed=0
+ function tick(now){
+ if(t0===undefined)t0=now-elapsed
+ elapsed=now-t0
+ const t=duration?Math.min(1,(now-t0)/duration):1
+ if(pos!==target)draw(t===1?target:from+(target-from)*t*t*(3-2*t))
+ if(t===1&&(!stages.length||now-t0>=duration+pause))step()
+ else frame=requestAnimationFrame(tick)
+ }
+ if(cycle)resume=()=>{t0=undefined;frame=requestAnimationFrame(tick)}
+ frame=requestAnimationFrame(tick)
+ }
+ step()
+}
+buttons.forEach((el,i)=>el.onclick=()=>{const x=100*i;go((x-100)*(pos-100)<0?[100,x]:[x],false)})
+slider.oninput=()=>{stop();draw(+slider.value)}
+run.onclick=()=>{
+ if(playing){cancelAnimationFrame(frame);playing=false;run.textContent='Resume';run.setAttribute('aria-pressed','false');return}
+ if(resume){playing=true;run.textContent='Pause';run.setAttribute('aria-pressed','true');resume();return}
+ draw(0);go([0,100,200,100,0],true)
+}
+draw(100)
+})()
+</script>
