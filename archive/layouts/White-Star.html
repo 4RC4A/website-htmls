@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob: data:"><title>White star · PNG export</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#17191c;color:#f5f5f5;font:17px/1.5 system-ui,sans-serif}main{max-width:650px;margin:5vh auto;padding:24px}h1{font-size:2.3rem;letter-spacing:-.04em;margin:0}p{color:#c8cacc}label,a{display:inline-block;background:white;color:#17191c;cursor:pointer;padding:12px 18px;border-radius:6px;font-weight:600;text-decoration:none;margin:3px 9px 6px 0}a{background:#fac58a}label:focus-within,a:focus-visible{outline:3px solid gold;outline-offset:4px}input{position:absolute;width:1px;height:1px;opacity:0}div{margin-top:18px;padding:20px;border:1px dashed #85888a;border-radius:8px;text-align:center}canvas{max-width:100%;height:auto;max-height:45vh;object-fit:contain}small{display:block;color:#afb4bd;margin-top:1.2em}[hidden]{display:none!important}</style>
+<main><h1>White star</h1><p>Choose your original black star or drop it here. The white PNG keeps the original dimensions, transparent margins and edge opacity.</p><label>Choose PNG or WebP<input type="file" accept=".webp,.png,image/webp,image/png" id="pick"></label><a download="Star-White.png" id="save" hidden>Download white PNG</a>
+<div><canvas id="art" hidden></canvas><p role="status" id="status">Waiting for the original star.</p></div><small>Everything runs locally. The dark background is for preview only.</small></main>
+<script>
+const el=id=>document.getElementById(id),canvas=el('art'),message=el('status'),save=el('save'),input=el('pick');
+let link,job=0;
+function whiten(data){
+ let count=0,transparent=false;
+ for(let i=0;i<data.length;i+=4){
+  if(!data[i+3]){transparent=true;continue}
+  if(data[i]===0&&data[i+1]===0&&data[i+2]===0){data[i]=data[i+1]=data[i+2]=255;count++}
+ }
+ if(!transparent)throw Error('The original has no fully transparent background. Please choose the transparent star file.');
+ if(!count)throw Error('No pure black pixels were found. Please choose the original black star.');
+}
+async function convert(file){
+ if(!file)return;
+ const current=++job;
+ save.hidden=canvas.hidden=true;if(link)URL.revokeObjectURL(link);
+ message.textContent='Checking the original…';
+ const url=URL.createObjectURL(file);
+ try{
+  if(!/\.(png|webp)$/i.test(file.name))throw Error('Please choose a PNG or WebP.');
+  const im=new Image();im.src=url;await im.decode();if(job!==current)return;
+  const w=canvas.width=im.naturalWidth,h=canvas.height=im.naturalHeight;
+  const ctx=canvas.getContext('2d',{willReadFrequently:true});
+  ctx.drawImage(im,0,0);const pixels=ctx.getImageData(0,0,w,h);whiten(pixels.data);ctx.putImageData(pixels,0,0);
+  const result=await new Promise(ok=>canvas.toBlob(ok,'image/png'));if(!result)throw Error('Unable to export a PNG in this browser.');
+  if(job!==current)return;
+  const check=new Image(),checkURL=URL.createObjectURL(result);
+  try{
+   check.src=checkURL;await check.decode();if(job!==current)return;
+   if(check.naturalWidth!==w||check.naturalHeight!==h)throw Error('Size check failed.');
+   ctx.clearRect(0,0,w,h);ctx.drawImage(check,0,0);
+   const actual=ctx.getImageData(0,0,w,h).data;
+   for(let i=3;i<actual.length;i+=4)if(actual[i]!==pixels.data[i])throw Error('Transparency check failed.');
+  }finally{URL.revokeObjectURL(checkURL)}
+  link=URL.createObjectURL(result);save.href=link;save.hidden=canvas.hidden=false;
+  message.textContent=w+' × '+h+' px · Transparency verified. Check the outline, then download.';
+ }catch(err){if(current===job)message.textContent=err.message}
+ finally{URL.revokeObjectURL(url)}
+}
+input.onchange=()=>convert(input.files[0]);document.ondragover=e=>e.preventDefault();document.ondrop=e=>{e.preventDefault();convert(e.dataTransfer.files[0])};
+</script></html>
