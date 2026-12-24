@@ -20,7 +20,7 @@ To use one panel in Google Sites, choose **Copy HTML** in the picker, then **Ins
 
 Each tip folds into a clip on its main rib before the frame closes to 6° from the shaft. Each GIF loops in 11 seconds.
 
-[3D view](headers/FULLBrella-3d-web-V22.gif) · [Single spoke](headers/FULLBrella-side-web-V22.gif) · [Stacked cover](headers/FULLBrella-shared-cover-V22.gif)
+[3D view](headers/FULLBrella-3d-web-V23.gif) · [Single spoke](headers/FULLBrella-side-web-V23.gif) · [Stacked cover](headers/FULLBrella-shared-cover-V23.gif)
 
 ## Engineering scope
 
