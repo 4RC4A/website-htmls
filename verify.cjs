@@ -19,11 +19,11 @@ for (const file of pages(__dirname)) {
   assert(!/drive\.google\.com|file:\/\/\/|data:image\/(?:jpe?g|gif|png|webp);base64,[a-z0-9+/]{25}/i.test(source), file)
   count++
 }
-const picker = fs.readFileSync(path.join(__dirname, 'Portfolio-Embeds-V20.html'), 'utf8')
+const picker = fs.readFileSync(path.join(__dirname, 'Portfolio-Embeds-V21.html'), 'utf8')
 const cards = JSON.parse(picker.match(/const cards=(\[.*?\])\r?\nconst q=/)[1])
 assert.equal(cards.length, 5)
 for (const [i, card] of cards.entries()) {
-  const file = card.filename.replace('-V20.txt', '.html')
+  const file = card.filename.replace('-V21.txt', '.html')
   assert.equal(card.code, fs.readFileSync(path.join(__dirname, 'embeds', file), 'utf8'), file)
   if (i < 3) assert.match(card.code, /x="71" y="91" width="85" height="68"/)
 }
@@ -34,5 +34,7 @@ assert.equal(plan.match(/href="#tier1"/g).length, 4)
 assert.equal(plan.match(/href="#tier0"/g).length, 5)
 assert.match(plan, /class="hidden-case"[^>]*stroke-dasharray/)
 assert.doesNotMatch(plan, /#ff992d|#f5534e|#978478/)
-console.log(count + ' HTML files checked. All five V20 embeds match the picker.')
+assert.doesNotMatch(cards[0].code, /class="point"|☛|M-228 38H148|M3 217H605/)
+assert.match(plan, /class="hidden-case"[^>]+><rect x="-17" y="96" width="30" height="42" rx="3.2"\/><\/g>/)
+console.log(count + ' HTML files checked. All five V21 embeds match the picker.')
 
