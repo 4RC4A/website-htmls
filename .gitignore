@@ -1,0 +1,12 @@
+Thumbs.db
+.DS_Store
+desktop.ini
+*.zip
+*.bundle
+*.pdf
+*.log
+.env
+.env.*
+node_modules/
+tmp/
+
